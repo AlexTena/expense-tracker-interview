@@ -1,0 +1,21 @@
+Date,Amount,Description,Category
+2024-03-15,42.50,Grocery shopping,Food
+03/15/2024,120.00,Electric bill,Bills
+15-03-2024,25.99,Bus pass,Transport
+2024/03/10,9.99,Netflix subscription,Entertainment
+2024-03-08,$55.00,New shirt,Shopping
+2024-03-07,€30.00,Birthday gift,Other
+2024-03-06,(15.50),Refund for groceries,Food
+2024-03-05,"Dinner at ""Joe's Place""",18.75,Food
+2024-03-04,1234.56,Rent payment,Bills
+2024-03-03,0.99,Gum,groceries
+2024-03-02,7.50,Uber ride,uber
+,,,
+2024-03-01,,Missing amount,Food
+,25.00,Missing date,Shopping
+2024-03-01,15.00,,Food
+invalid-date,10.00,Bad date row,Other
+2024-03-01,abc,Non-numeric amount,Bills
+2024-02-28,45.00,"Description, with commas",Entertainment
+2024-02-27,100.00,Large purchase,UnknownCategory
+2024-02-26,0.01,Smallest amount,Other
