@@ -1,4 +1,4 @@
-import { useExpenses, useMonthlyTotal } from '../hooks/useExpenses';
+import { useExpenses, useMonthlyTotal, useDeleteExpense } from '../hooks/useExpenses';
 import { ExpenseList } from '../components/ExpenseList';
 import { DollarSign, TrendingUp, TrendingDown, Receipt } from 'lucide-react';
 
@@ -8,8 +8,9 @@ interface DashboardProps {
 
 export function Dashboard({ onEditExpense }: DashboardProps) {
   const { data: expenses, isLoading: expensesLoading } = useExpenses();
+  const deleteExpense = useDeleteExpense();
   const { data: monthlyTotal, isLoading: totalLoading } = useMonthlyTotal();
-
+  
   const now = new Date();
   const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   const { data: lastMonthTotal, isLoading: lastMonthLoading } = useMonthlyTotal(
@@ -111,7 +112,7 @@ export function Dashboard({ onEditExpense }: DashboardProps) {
           <ExpenseList
             expenses={recentExpenses}
             onEdit={onEditExpense}
-            onDelete={() => {}}
+            onDelete={(id) => deleteExpense.mutate(id)}
           />
         )}
       </div>

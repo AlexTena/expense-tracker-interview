@@ -31,7 +31,7 @@ const DATE_PATTERNS = [
 ];
 
 // Detect delimiter from CSV content
-function detectDelimiter(content: string): string {
+export function detectDelimiter(content: string): string {
   const firstLine = content.split('\n')[0] || '';
   const delimiters = [',', ';', '\t'];
   let maxCount = 0;
@@ -49,7 +49,7 @@ function detectDelimiter(content: string): string {
 }
 
 // Parse CSV line handling quoted fields
-function parseCsvLine(line: string, delimiter: string): string[] {
+export function parseCsvLine(line: string, delimiter: string): string[] {
   const result: string[] = [];
   let current = '';
   let inQuotes = false;
@@ -84,7 +84,7 @@ function parseCsv(content: string, delimiter: string): string[][] {
 }
 
 // Suggest column mapping based on header names
-function suggestMapping(headers: string[]): Partial<ColumnMapping> {
+export function suggestMapping(headers: string[]): Partial<ColumnMapping> {
   const mapping: Partial<ColumnMapping> = {};
   const lowerHeaders = headers.map(h => h.toLowerCase().trim());
 
@@ -112,7 +112,7 @@ function suggestMapping(headers: string[]): Partial<ColumnMapping> {
 }
 
 // Parse date string to YYYY-MM-DD format
-function parseDate(dateStr: string): string | null {
+export function parseDate(dateStr: string): string | null {
   if (!dateStr) return null;
 
   const trimmed = dateStr.trim();
@@ -144,7 +144,7 @@ function parseDate(dateStr: string): string | null {
 }
 
 // Parse amount string to number
-function parseAmount(amountStr: string): number | null {
+export function parseAmount(amountStr: string): number | null {
   if (!amountStr) return null;
 
   // Remove currency symbols and whitespace
@@ -189,7 +189,7 @@ async function matchCategory(categoryStr: string | null): Promise<{ id: number; 
 }
 
 // Validate a parsed row
-function validateRow(row: Omit<ParsedRow, 'errors'>): RowValidationError[] {
+export function validateRow(row: Omit<ParsedRow, 'errors'>): RowValidationError[] {
   const errors: RowValidationError[] = [];
 
   if (!row.date) {
